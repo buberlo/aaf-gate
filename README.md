@@ -56,11 +56,20 @@ Start values for the call-limit window are assumptions in the Pilot 1 policy (36
 
 ## Quickstart
 
+Run the commands below from the repository root on a Unix system. The CLI
+imports the Unix-only `grp` module. Windows contributors can use WSL.
+
 ```bash
 cd core
 python3 -m unittest discover -s tests -q
 python3 -m framework.cli version
 ```
+
+To run the CLI from outside `core/`, you can instead install the checkout
+in an activated virtual environment. From the repository root, run
+`python3 -m pip install -e .`, then `python3 -m framework.cli version`.
+The editable install uses the local source and adds no runtime dependencies.
+Keep the checkout available for commands that read repository files.
 
 `version` prints `core_version`, `schema_version` and `ok` as JSON. Further commands (`python3 -m framework.cli <command>`):
 
