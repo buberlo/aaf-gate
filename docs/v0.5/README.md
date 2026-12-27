@@ -3,7 +3,7 @@
 ## Status guide
 
 - **Historical increment notes.** These pages record draft specifications, implementation, and open items at each step. References to PR branches describe where the work was tested at the time. Later increments may resolve items marked open.
-- **Current release status.** See [v1 STATUS](../v1/STATUS.md) for 1.0.0 and its verification limits. Local tests ran on a development machine. Mac mini acceptance remains open, and 1.0.0 has no production release or compliance commitment.
+- **Current release status.** See [v1 STATUS](../v1/STATUS.md) for 1.0.1 and its verification limits. Local tests ran on a development machine. Mac mini acceptance remains open, and 1.0.1 has no production release or compliance commitment.
 - **Implementation and evidence.** Use the code to check current behavior and [EVIDENCE-I1.md](../EVIDENCE-I1.md) for the local I1 prototype evidence.
 
 The 22.11.2026 snapshot recorded 719 passing tests from `cd core && python3 -m unittest discover -s tests -q`.

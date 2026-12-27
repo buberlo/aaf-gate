@@ -42,7 +42,7 @@ cd core
 python3 -m unittest discover -s tests -q
 ```
 
-A successful run ends with `OK` and reports the total number of tests executed (for example `Ran 719 tests`).
+A successful run ends with `OK` and reports the total number of tests executed (for example `Ran 720 tests`).
 
 Optional checks while developing:
 

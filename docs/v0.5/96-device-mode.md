@@ -6,4 +6,4 @@ The owner/account check (point 22) was open at this step.
 
 [Step 97](97-package-device-mode.md) added the package mode to `provenance.json`.
 
-At this step, the implementation was tested locally on the PR branch. See the [1.0.0 status](../v1/STATUS.md) for release and device acceptance.
+At this step, the implementation was tested locally on the PR branch. See the [1.0.1 status](../v1/STATUS.md) for release and device acceptance.

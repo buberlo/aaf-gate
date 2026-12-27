@@ -2,7 +2,7 @@
 
 aaf-gate is actively maintained by Konrad Kern (`@buberlo`). He develops the project, reviews changes, and makes release and architectural decisions. The repository is published under the [Apache License 2.0](LICENSE). Issues and pull requests from the community are welcome.
 
-This is 1.0.0. It is not production-ready and it makes no compliance claims. See [README.md](README.md) for the current status.
+This is 1.0.1. It is not production-ready and it makes no compliance claims. See [README.md](README.md) for the current status.
 
 ## Principles
 

@@ -12,7 +12,7 @@ from framework.version import VERSION
 
 class VersionTests(unittest.TestCase):
     def test_ve01_version_constant(self):
-        self.assertEqual(VERSION, "1.0.0")
+        self.assertEqual(VERSION, "1.0.1")
         self.assertIsNotNone(re.fullmatch(r"\d+\.\d+\.\d+(rc\d+)?", VERSION))
 
     def test_ve02_schema_unchanged(self):
@@ -42,6 +42,7 @@ class VersionTests(unittest.TestCase):
     def test_ve05_changelog(self):
         root = Path(__file__).resolve().parents[2]
         changelog = (root / "CHANGELOG.md").read_text(encoding="utf-8")
+        self.assertIn("## 1.0.1 (not released for production)", changelog)
         self.assertIn("## 1.0.0 (not released for production)", changelog)
         self.assertIn("## 1.0.0rc1", changelog)
         for short in ("41575e0", "58dccbe", "8c8da50", "813fe28", "575bef9"):

@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-This project is **1.0.0**. It is **not production-ready**. Security fixes are welcome; claims about compliance or certified security posture are not made by this repository.
+This project is **1.0.1**. It is **not production-ready**. Security fixes are welcome; claims about compliance or certified security posture are not made by this repository.
 
 ## Reporting a vulnerability
 
