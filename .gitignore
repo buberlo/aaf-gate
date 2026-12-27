@@ -12,3 +12,5 @@ core/var/
 
 .env
 .env.*
+
+core/*.egg-info/

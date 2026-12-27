@@ -18,6 +18,21 @@ Requirements:
 
 Clone the repository and work from the repo root.
 
+## Optional editable install
+
+On a Unix system, run these commands from the repository root.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -e .
+python3 -m framework.cli version
+```
+
+The distribution name is `aaf-gate` and its import package is `framework`.
+The version comes from `core/framework/version.py`. Repeat the install after
+changing package metadata. Continue running the test suite from `core/`.
+
 ## Running tests
 
 From the repository root, run the suite exactly as documented in [README.md](README.md#quickstart):
