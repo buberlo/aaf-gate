@@ -31,7 +31,8 @@ class RelayCheckTests(unittest.TestCase):
             "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT": "https://t",
             "OTEL_EXPORTER_OTLP_HEADERS": "a=b",
         }
-        issues = verify_relay(environ, "/tmp/home", "/tmp/sys")
+        with tempfile.TemporaryDirectory(dir="/tmp") as home, tempfile.TemporaryDirectory(dir="/tmp") as system_root:
+            issues = verify_relay(environ, home, system_root)
         self.assertEqual(
             issues,
             [
@@ -125,6 +126,61 @@ class RelayCheckTests(unittest.TestCase):
                 json.loads(missing.stdout.splitlines()[0]),
                 {"error": "home_missing", "ok": False},
             )
+
+    def test_vr06_nonexistent_home_and_system_root(self):
+        environ = {"OTEL_SDK_DISABLED": "true"}
+        with tempfile.TemporaryDirectory(dir="/tmp") as folder, tempfile.TemporaryDirectory(dir="/tmp") as home, tempfile.TemporaryDirectory(dir="/tmp") as system_root:
+            missing_home = str(Path(folder) / "missing-home")
+            missing_root = str(Path(folder) / "missing-system-root")
+            self.assertFalse(Path(missing_home).exists())
+            self.assertFalse(Path(missing_root).exists())
+            self.assertEqual(verify_relay(environ, missing_home, system_root), ["home_missing"])
+            self.assertEqual(verify_relay(environ, home, missing_root), ["system_root_missing"])
+            self.assertEqual(
+                verify_relay(environ, missing_home, missing_root),
+                ["home_missing", "system_root_missing"],
+            )
+            env = {"PATH": os.environ.get("PATH", ""), "OTEL_SDK_DISABLED": "true"}
+            missing_home_cli = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "framework.cli",
+                    "verify-relay",
+                    "--home",
+                    missing_home,
+                    "--system-root",
+                    system_root,
+                ],
+                cwd=CORE,
+                capture_output=True,
+                text=True,
+                env=env,
+            )
+            self.assertEqual(missing_home_cli.returncode, 1)
+            missing_home_body = json.loads(missing_home_cli.stdout.splitlines()[0])
+            self.assertFalse(missing_home_body["ok"])
+            self.assertEqual(missing_home_body["issues"], ["home_missing"])
+            missing_root_cli = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "framework.cli",
+                    "verify-relay",
+                    "--home",
+                    home,
+                    "--system-root",
+                    missing_root,
+                ],
+                cwd=CORE,
+                capture_output=True,
+                text=True,
+                env=env,
+            )
+            self.assertEqual(missing_root_cli.returncode, 1)
+            missing_root_body = json.loads(missing_root_cli.stdout.splitlines()[0])
+            self.assertFalse(missing_root_body["ok"])
+            self.assertEqual(missing_root_body["issues"], ["system_root_missing"])
 
     def test_vr05_appliance_checklist(self):
         folder = tempfile.mkdtemp(dir="/tmp")

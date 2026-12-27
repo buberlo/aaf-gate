@@ -336,6 +336,82 @@ class DeviceCheckTests(unittest.TestCase):
             json.loads(missing_home.stdout.splitlines()[0]),
             {"error": "home_missing", "ok": False},
         )
+        missing_relay_home = str(Path(folder) / "missing-relay-home")
+        missing_system_root = str(Path(folder) / "missing-system-root")
+        self.assertFalse(Path(missing_relay_home).exists())
+        self.assertFalse(Path(missing_system_root).exists())
+        missing_home_path = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "framework.cli",
+                "verify-device",
+                "--package",
+                str(package),
+                "--installed",
+                str(installed),
+                "--package-hash",
+                pkg_hash,
+                "--managed-dir",
+                str(managed),
+                "--hermes-home",
+                str(hermes_home),
+                "--plugin",
+                str(plugin),
+                "--launchd",
+                str(plist),
+                "--dump",
+                str(dump),
+                "--home",
+                missing_relay_home,
+                "--system-root",
+                system_root,
+            ],
+            cwd=CORE,
+            capture_output=True,
+            text=True,
+            env=env,
+        )
+        self.assertNotEqual(missing_home_path.returncode, 0)
+        missing_home_body = json.loads(missing_home_path.stdout)
+        self.assertFalse(missing_home_body["ok"])
+        self.assertIn("home_missing", missing_home_body["checks"]["relay"]["issues"])
+        missing_root_path = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "framework.cli",
+                "verify-device",
+                "--package",
+                str(package),
+                "--installed",
+                str(installed),
+                "--package-hash",
+                pkg_hash,
+                "--managed-dir",
+                str(managed),
+                "--hermes-home",
+                str(hermes_home),
+                "--plugin",
+                str(plugin),
+                "--launchd",
+                str(plist),
+                "--dump",
+                str(dump),
+                "--home",
+                relay_home,
+                "--system-root",
+                missing_system_root,
+            ],
+            cwd=CORE,
+            capture_output=True,
+            text=True,
+            env=env,
+        )
+        self.assertNotEqual(missing_root_path.returncode, 0)
+        missing_root_body = json.loads(missing_root_path.stdout)
+        self.assertFalse(missing_root_body["ok"])
+        self.assertIn("system_root_missing", missing_root_body["checks"]["relay"]["issues"])
 
     def test_vd06_checklist(self):
         folder = tempfile.mkdtemp(dir="/tmp")
