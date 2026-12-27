@@ -1,6 +1,6 @@
-# Status 1.0.0
+# Status 1.0.1
 
-This release is **not released for production**. It is implemented and unit-tested locally (Python stdlib, 719+ unit tests). It is **not yet device-accepted** and it makes **no compliance claims**.
+This release is **not released for production**. It is implemented and unit-tested locally (Python stdlib, 720+ unit tests). It is **not yet device-accepted** and it makes **no compliance claims**.
 
 ## Implemented and locally tested
 
