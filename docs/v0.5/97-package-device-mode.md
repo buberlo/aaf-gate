@@ -4,4 +4,4 @@
 
 Secure permissions and ownership at installation (point 22) and signing the list (point 23) were open at this step.
 
-At this step, the implementation was tested locally on the PR branch. See the [candidate status](../v1/STATUS.md) for release and device acceptance.
+At this step, the implementation was tested locally on the PR branch. See the [1.0.0 status](../v1/STATUS.md) for release and device acceptance.
