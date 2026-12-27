@@ -6,7 +6,7 @@ aaf-gate is actively developed by Konrad Kern as an open-source core for determi
 
 Deterministic policy gate, kill switch, call limits and tamper-evident audit for existing AI agent runtimes. **Not an agent of its own.** Models, providers and the agent loop are not reimplemented. The primary runtime is [Hermes Agent](https://github.com/NousResearch/hermes-agent) (pinned at v0.23.1 for the Mac mini appliance track). Adapters can target other runtimes later.
 
-Core version **1.0.0rc1** (v1 candidate). See [CHANGELOG.md](CHANGELOG.md), [docs/v1/STATUS.md](docs/v1/STATUS.md) and [docs/v1/INSTALLATION-AND-OPERATIONS.md](docs/v1/INSTALLATION-AND-OPERATIONS.md).
+Core version **1.0.0**. See [CHANGELOG.md](CHANGELOG.md), [docs/v1/STATUS.md](docs/v1/STATUS.md) and [docs/v1/INSTALLATION-AND-OPERATIONS.md](docs/v1/INSTALLATION-AND-OPERATIONS.md).
 
 ## What it does
 
@@ -42,7 +42,7 @@ Python standard library only in `core/`. No third-party Python dependencies.
 
 ## Status
 
-This is a **v1 candidate (1.0.0rc1)**. It is implemented and unit-tested locally. It is **not production-ready**, **not yet device-accepted**, and it makes **no compliance claims**.
+This is **1.0.0**. It is implemented and unit-tested locally (Python stdlib, 719+ unit tests). It is **not production-ready**, **not yet device-accepted**, and it makes **no compliance claims**.
 
 | | |
 |---|---|
