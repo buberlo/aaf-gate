@@ -1,4 +1,4 @@
-# Installation and operations 1.0.0rc1
+# Installation and operations 1.0.0
 
 This guide has **not yet executed on device**. Running it on hardware is Konrad’s step.
 
