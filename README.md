@@ -98,6 +98,7 @@ core/          Python core (stdlib), CLI, tests
 adapters/      Runtime adapters (Hermes plugin: adapters/hermes/aaf-gate/)
 templates/     Versioned industry templates
 profiles/      Synthetic example profiles
+scripts/       Reproducible CLI demo
 docs/v0.4/     Product direction
 docs/v0.5/     Notes on implemented increments
 docs/v1/       Honest status and install/operations guide
@@ -105,6 +106,18 @@ docs/adr/      Architecture decisions
 CHANGELOG.md
 LICENSE        Apache-2.0
 ```
+
+## 2-minute CLI demo
+
+A self-contained script runs the kill-switch and audit flow from a clean temporary directory. It needs Python 3 and the standard library only. From the repository root:
+
+```bash
+bash scripts/demo_2min.sh
+```
+
+The script prints each step and the JSON from `version`, `gate-init`, principal setup, the denied agent stop (`principal_kind_forbidden`), the customer stop, the denied customer resume (`role_forbidden`), the author resume, and `gate-audit` with `verify.ok`. It exits non-zero if any expected assertion fails, and it removes the temporary directory on exit so the working tree stays unchanged.
+
+This demo covers the CLI kill switch, roles, and audit chain. A live Hermes tool call is outside this script.
 
 ## License
 
